@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pulavarthi Eswar Nagendra Prasad | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Pulavarthi Eswar Nagendra Prasad, CSE student and aspiring software developer." />
+
+  <style>
+    /* ---------- RESET ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #0ea5e9 0, #1e1b4b 40%, #020617 100%);
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- SIDEBAR ---------- */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      min-height: 100vh;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(15,23,42,0.9));
+      border-right: 1px solid rgba(148,163,184,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(148,163,184,0.3);
+      }
+    }
+
+    .avatar-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      padding: 3px;
+      background: conic-gradient(from 180deg, #22c55e, #eab308, #0ea5e9, #a855f7, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar-title {
+      margin-top: 0.5rem;
+    }
+
+    .name {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .role {
+      font-size: 0.95rem;
+      color: #a5b4fc;
+      margin-top: 0.25rem;
+    }
+
+    .location {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      opacity: 0.85;
+      margin-top: 0.35rem;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0;
+      color: #e5e7eb;
+      opacity: 0.9;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .sidebar-links a span.icon {
+      width: 20px;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .sidebar-links a:hover {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .sidebar-nav a {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.7);
+      backdrop-filter: blur(8px);
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-nav a:hover {
+      border-color: #38bdf8;
+      background: rgba(8,47,73,0.9);
+      transform: translateY(-1px);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.7);
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: auto;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .main {
+      padding: 2.5rem min(6vw, 4rem) 3rem;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        padding: 1.5rem 1.25rem 2.5rem;
+      }
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title span.badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7);
+      background: rgba(15,23,42,0.75);
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(129,140,248,0.1));
+      border: 1px solid rgba(129,140,248,0.4);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .pill span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      position: relative;
+      padding: 1rem 1.1rem;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,64,175,0.75));
+      border: 1px solid rgba(148,163,184,0.6);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.5);
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 55px rgba(15,23,42,0.7);
+      border-color: #38bdf8;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: #a5b4fc;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      opacity: 0.92;
+    }
+
+    .card-list {
+      margin-top: 0.4rem;
+      padding-left: 1rem;
+    }
+
+    .card-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .badge-stack {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+    }
+
+    .badge-stack span {
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.6);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .timeline {
+      border-left: 1px dashed rgba(148,163,184,0.6);
+      margin-left: 0.5rem;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.78rem;
+      top: 0.2rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid #38bdf8;
+      background: #0f172a;
+      box-shadow: 0 0 0 4px rgba(56,189,248,0.18);
+    }
+
+    .timeline-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-size: 0.78rem;
+      color: #a5b4fc;
+      margin-top: 0.1rem;
+    }
+
+    .timeline-detail {
+      font-size: 0.82rem;
+      color: #e5e7eb;
+      opacity: 0.9;
+      margin-top: 0.2rem;
+    }
+
+    /* ---------- HERO / INTRO ---------- */
+    .hero-intro {
+      margin-bottom: 2rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(1.6rem, 2vw + 1rem, 2rem);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.7rem;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 999px;
+      background: rgba(22,163,74,0.15);
+      border: 1px solid rgba(34,197,94,0.6);
+      color: #bbf7d0;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text {
+      font-size: 0.9rem;
+      max-width: 40rem;
+      color: #e5e7eb;
+      opacity: 0.93;
+    }
+
+    /* ---------- CONTACT BANNER ---------- */
+    .contact-banner {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(120deg, rgba(56,189,248,0.14), rgba(59,130,246,0.12));
+      border: 1px solid rgba(129,140,248,0.5);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-banner strong {
+      color: #e0f2fe;
+    }
+
+    .contact-actions {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .contact-actions {
+        margin-left: 0;
+      }
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(15,23,42,0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      background: rgba(15,23,42,0.95);
+      color: #e5e7eb;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border-color: transparent;
+      color: #0f172a;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(37,99,235,0.55);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.6);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 35px rgba(37,99,235,0.75);
+    }
+
+    /* ---------- SMALL UTILITIES ---------- */
+    .muted {
+      color: #9ca3af;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <span>PE</span>
+          </div>
+        </div>
+
+        <div class="sidebar-title">
+          <div class="name">Pulavarthi Eswar<br/>Nagendra Prasad</div>
+          <div class="role">CSE Student · Aspiring Software Developer</div>
+          <div class="location">Lovely Professional University · Phagwara, Punjab</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">Contact</div>
+        <div class="sidebar-links">
+          <a href="mailto:pulavarthieswar@gmail.com">
+            <span class="icon">✉️</span>
+            <span class="mono">pulavarthieswar@gmail.com</span>
+          </a>
+          <a href="tel:+917416999329">
+            <span class="icon">📞</span>
+            <span class="mono">+91 74169 99329</span>
+          </a>
+          <a href="https://www.linkedin.com/in/eswar-pulavarthi" target="_blank" rel="noreferrer">
+            <span class="icon">in</span>
+            <span>linkedin.com/in/eswar-pulavarthi</span>
+          </a>
+          <a href="https://github.com/Eswarpulavarthi" target="_blank" rel="noreferrer">
+            <span class="icon">{"{}"}</span>
+            <span>github.com/Eswarpulavarthi</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">Navigate</div>
+        <nav class="sidebar-nav">
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#training">Training</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#education">Education</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">Quick Snapshot</div>
+        <div class="tag-cloud">
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">C</span>
+          <span class="tag">HTML &amp; CSS</span>
+          <span class="tag">Data Structures &amp; Algorithms</span>
+          <span class="tag">AWS Cloud Practitioner</span>
+          <span class="tag">Problem‑Solving</span>
+          <span class="tag">Team Player</span>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        © <span id="year"></span> Pulavarthi Eswar Nagendra Prasad. Built with HTML, CSS &amp; JavaScript.
+      </p>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- HERO / INTRO -->
+      <section class="hero-intro" id="top">
+        <div class="hero-highlight">
+          <span>●</span>
+          <span>Actively learning DSA, Java &amp; Cloud</span>
+        </div>
+        <h1 class="hero-heading">
+          Turning computer science fundamentals into practical projects in Python and Java.
+        </h1>
+        <p class="hero-text">
+          Bachelor of Technology student in Computer Science and Engineering at Lovely Professional University
+          with growing experience in data structures and algorithms, Java development, and cloud fundamentals.
+          Enjoys building end‑to‑end projects that combine clean code, user‑oriented design, and clear structure.
+        </p>
+
+        <div class="contact-banner">
+          <span><strong>Open to:</strong> internships, project collaborations, and entry‑level software roles.</span>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:pulavarthieswar@gmail.com">
+              <span>Let’s connect</span> <span>↗</span>
+            </a>
+            <a class="btn" href="#projects">
+              <span>View projects</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section" id="skills">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              Skills
+              <span class="badge">Tech &amp; soft skills</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Focused on strong programming fundamentals and practical problem‑solving.
+          </p>
+        </div>
+
+        <div class="pill-row">
+          <div class="pill"><span class="dot"></span> C++</div>
+          <div class="pill"><span class="dot"></span> Python</div>
+          <div class="pill"><span class="dot"></span> C</div>
+          <div class="pill"><span class="dot"></span> Java</div>
+        </div>
+
+        <div class="pill-row" style="margin-top: 0.7rem;">
+          <div class="pill"><span class="dot"></span> HTML &amp; CSS</div>
+          <div class="pill"><span class="dot"></span> Git &amp; GitHub</div>
+          <div class="pill"><span class="dot"></span> AWS basics</div>
+          <div class="pill"><span class="dot"></span> Apache</div>
+          <div class="pill"><span class="dot"></span> MySQL Server</div>
+        </div>
+
+        <div class="pill-row" style="margin-top: 0.7rem;">
+          <div class="pill"><span class="dot"></span> Data Structures &amp; Algorithms</div>
+          <div class="pill"><span class="dot"></span> Problem‑Solving</div>
+          <div class="pill"><span class="dot"></span> Team Player</div>
+          <div class="pill"><span class="dot"></span> Adaptability</div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section" id="projects">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              Projects
+              <span class="badge">Built from scratch</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Applying OOP, data handling, and user‑centric design to practical problems.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <!-- Project 1 -->
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Real Estate Investment Chatbot</h3>
+              <div class="card-meta">
+                Python · CLI<br/>
+                Apr 2025
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="card-list">
+                <li>Created a Python chatbot using object‑oriented programming and simple intent detection logic.</li>
+                <li>Provided property recommendations, ROI calculations, and high‑level market trend insights.</li>
+                <li>Supported budget filters and preference‑based suggestions for different user profiles.</li>
+                <li>Delivered a clean, interactive command‑line flow tailored to real estate decisions.</li>
+              </ul>
+              <div class="badge-stack">
+                <span>Python</span>
+                <span>OOP</span>
+                <span>Regex / intent logic</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Event Reminder &amp; Scheduling System</h3>
+              <div class="card-meta">
+                Java · Desktop<br/>
+                Jul 2025
+              </div>
+            </div>
+            <div class="card-body">
+              <ul class="card-list">
+                <li>Developed a Java application to create, store, and manage events with a clear OOP design.</li>
+                <li>Implemented file‑based persistence, date/time formatting, and 24‑hour upcoming reminders.</li>
+                <li>Built a Swing‑based GUI for adding, deleting, and viewing events with live table updates.</li>
+                <li>Structured the system using Event, EventManager, and GUI components for scalability.</li>
+              </ul>
+              <div class="badge-stack">
+                <span>Java</span>
+                <span>OOP</span>
+                <span>Swing GUI</span>
+                <span>File handling</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRAINING -->
+      <section class="section" id="training">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              Training
+              <span class="badge">Structured learning</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Strengthening core CS concepts through guided programs and practice.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Data Structure and Algorithm</h3>
+            <div class="card-meta">
+              Cipher Schools (EdTech)<br/>
+              Jul 2025
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="card-list">
+              <li>Practiced core data structures including arrays, linked lists, stacks, queues, trees, and graphs.</li>
+              <li>Studied recursion, sorting, searching, and introductory dynamic programming concepts.</li>
+              <li>Solved coding exercises and mini‑projects in Java to build confidence in problem‑solving.</li>
+              <li>Improved understanding of time and space complexity for writing efficient code.</li>
+            </ul>
+            <div class="badge-stack">
+              <span>DSA in Java</span>
+              <span>Problem‑solving</span>
+              <span>Complexity analysis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="section" id="certificates">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              Certificates
+              <span class="badge">Validated skills</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Formal proof of cloud, theoretical CS, and networking knowledge.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <a
+              href="https://drive.google.com/file/d/1uXpKlXvIt228F5DL3ZFfcgHEXHaj8cwx/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="timeline-title"
+            >
+              AWS Cloud Practitioner
+            </a>
+            <div class="timeline-meta">Amazon Web Services · Nov 2025</div>
+            <p class="timeline-detail">
+              Covers core AWS services, cloud concepts, and basic security and pricing models.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <a
+              href="https://drive.google.com/file/d/137RBWPNeACBk_8XCSn7MmdYrT2965l_2/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="timeline-title"
+            >
+              Data Structure and Algorithm using Java Programming
+            </a>
+            <div class="timeline-meta">Cipher Schools · Jul 2025</div>
+            <p class="timeline-detail">
+              Reinforces Java‑based implementations of common data structures and algorithms.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <a
+              href="https://drive.google.com/file/d/1XVVOuHLnGp1_UlYieprTIVPGwSDTbeeq/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="timeline-title"
+            >
+              Computational Theory: Language Principle &amp; Finite Automata Theory
+            </a>
+            <div class="timeline-meta">Infosys · Aug 2025</div>
+            <p class="timeline-detail">
+              Introduces formal languages, automata, and the foundations of computation.
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <a
+              href="https://drive.google.com/file/d/1Dg0LHUg5dmFNwkp9kbUJ4SBzAXaa8k-7/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="timeline-title"
+            >
+              The Bits and Bytes of Computer Networking
+            </a>
+            <div class="timeline-meta">Coursera · Sep 2024</div>
+            <p class="timeline-detail">
+              Explores networking fundamentals from hardware to protocols and the web.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section class="section" id="education">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">
+              Education
+              <span class="badge">Academic journey</span>
+            </h2>
+          </div>
+          <p class="section-subtitle">
+            Building a strong foundation in computer science and core subjects.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Bachelor of Technology, CSE</h3>
+              <div class="card-meta">
+                Aug 2023 – Present<br/>
+                Phagwara, Punjab
+              </div>
+            </div>
+            <div class="card-body">
+              <p><strong>Lovely Professional University</strong></p>
+              <p class="muted">Computer Science and Engineering · CGPA: 5.75</p>
+              <p class="timeline-detail" style="margin-top: 0.35rem;">
+                Exploring programming, algorithms, and foundational CS topics while building hands‑on projects.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Intermediate, PCM</h3>
+              <div class="card-meta">
+                Mar 2021 – May 2023<br/>
+                Rajahmundry, AP
+              </div>
+            </div>
+            <div class="card-body">
+              <p><strong>Tirumala Junior College</strong></p>
+              <p class="muted">Percentage: 89.7%</p>
+              <p class="timeline-detail" style="margin-top: 0.35rem;">
+                Focused on Physics, Chemistry, and Mathematics as a base for engineering studies.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Matriculation</h3>
+              <div class="card-meta">
+                Mar 2020 – May 2021<br/>
+                Tadepalligudem, AP
+              </div>
+            </div>
+            <div class="card-body">
+              <p><strong>Stanns EM School</strong></p>
+              <p class="muted">Percentage: 89.33%</p>
+              <p class="timeline-detail" style="margin-top: 0.35rem;">
+                Completed school education with strong scores in core subjects.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Smooth scroll enhancement for internal links
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href");
+        if (targetId.length > 1) {
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
